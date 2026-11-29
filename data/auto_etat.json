@@ -627,6 +627,10 @@
   [
    "68072d8e1e324951",
    "2026-11-29"
+  ],
+  [
+   "f1bf0baa70b42de7",
+   "2026-11-29"
   ]
  ],
  "poly": {
@@ -634,6 +638,15 @@
   "will-there-be-no-change-in-fed-interest-rates-after-the-december-2026-meeting-20260729232808635": 3
  },
  "journal": [
+  {
+   "e": {
+    "chiffre": 1,
+    "alg": "RSA-OAEP-256+A256GCM",
+    "k": "ZvbOjxkAwauhwzUZVUArptpHM1G86lpr/fEv/2AeUt04teSK02F7or9IxuCVjkynjHYuogTkw8uSDAFSnhfbWz3OzPbA96PgWD90jN84xJfeJrzVeq5fEsMsdjoIYvgqbiZAYVy24pMxBWNXe56+YLXzI6Yet5hsByR7mcLdQKBXjJi447AjHkzystXq1tQJe/y3+2p33vnjmwSZMy7ELxOGcnoxzrkTVluHTrAUUoKXt12KDAryVuEO42jhK9Z115/dg2kS0drmW++gZJ2Z4eylT/Rs8W9SL0hYeQ8B/Z8WfLC/Ga1+IWYzF9xzNdDbpbsp06iOvFCndCpkqlkAsFDh4AGUZ5mcO4abIZbUKKqO9yMsEo3MZ5qGVttRpr0A4KuQdwNZ9H8Y4J+0Gwgt67+sgxe0JE62sogr+Zf0DvZNBRMr5plLvKBnsYlu359CIkKRybtXjbfjdMWRJxYxbq/+VusqpxvnnK96SqKbDz3JfWpLeg/xbWSDZ/QYJSrk",
+    "iv": "GOBCoLuKsafRW2TY",
+    "c": "Rs6I9Jb85I4lFegNhheXNxmaV1ca+WE2hl+KLoeT0gbU8XR2XBFENNfRZlHYOrPlW01rOt+f0pQASCL7z8WKqNHAXzZmZEjWzULmn5RUxjbR/C/9Ecf2qrCgaaBCkV/64E9P2JUaVfc9lpUdqYjZhOh8YvnfqzorD23q80gmQaxOZv5MqVKPTp7cDDZGqa2AJpRdiY9kHGL07Zp9JzM4078QCaFlFcQ79Ek5540wI9TPQj530uMR9U7EI1jjESsOfs9EYPJbdroVMuXiPt9fOP0KQUaaTx1POLrTUt1wZX4i"
+   }
+  },
   {
    "e": {
     "chiffre": 1,
