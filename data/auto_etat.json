@@ -371,6 +371,14 @@
   [
    "9d945829e8a6fa8c",
    "2026-11-30"
+  ],
+  [
+   "da98770d5aab675b",
+   "2026-12-01"
+  ],
+  [
+   "31706d4f6c55e719",
+   "2026-12-01"
   ]
  ],
  "poly": {
@@ -378,6 +386,24 @@
   "will-there-be-no-change-in-fed-interest-rates-after-the-december-2026-meeting-20260729232808635": 3
  },
  "journal": [
+  {
+   "e": {
+    "chiffre": 1,
+    "alg": "RSA-OAEP-256+A256GCM",
+    "k": "P/ZCburE8k9CpkMK6yalgr4OXjEjvcOABTPrv/GQ8xhKISi7j3tVpyB03SnemMkCaxmnMqcDJ6JIbqVvhhKvD9M4KYBuJH+g5dUKAl8WfUywrpCNXSWj8u58PieLYPfCmhjiCY1/JXfmfxQlWpM6VYKGXPHkDDdP9K1MXblbiRgrgnqib4KdIGQK2BR0TUNhGSW5WkspMupXOumxAaLV7luyGY0foIa88WmzLNNlcDbPmtG74AEYRz6v0zUlcJpmIbmcMAaUKq5zn6i16CwGLESK2WHx+GvuntQ/ekGqlDDLIR6RO+sMd/ar6BW0AXVtTffN7VBn2QaMYRpenvN9lp7R+v9TMzh9GkQZ/94iXPjZ0fila1Ezu6yMoS+CfPEfSbdOIf7TsvaC/GWdMR7pMcA64NR0aM7ytxgkRvqIX4NkHek+lejyGC5KTg8NDoh1AQP48rOXZxyy40+HWCoDeXhdc+tootJHIzLqaotvhkAedTMYRD7PafGGIy6Jw2eh",
+    "iv": "AHhqYLClBYrghjr0",
+    "c": "/3RioNgoIyNFMEbeyv5AU+e1sVtKrcX8btbsnou9Bd3phgTnJA56DfMWYSMoSm56T/Yj47GKdncgSoP77Jhgg3uClhk6nFAfCEfPQtG2sFxVsGWODi1+32tWCAUGDjuE8F0R6fGxB8dZUxeHWMyhnINM4pkQFs06qFvGmN0zG/YjwmHxYwY3u1WKAkR4uxvDLo5gTu5PsP66zzZaVTaKffMaUKjq+ExZSaltAJy1g+e3Q/XNyjDmr3V1h6kUsdjzOeJtxWKlD4vwgmrCx6dGcVcaQX+ltXrm68IzMZ6o/OxGAlWUk+whbvrIocNCdh5Ci/vVgyk="
+   }
+  },
+  {
+   "e": {
+    "chiffre": 1,
+    "alg": "RSA-OAEP-256+A256GCM",
+    "k": "e48lnHH1JxSfUdSQDgOC6UCAaKsKecxHX1eZWd9SbcAKTs9t0K37Gvzb4S6YikaGPfUUUO9gPNcGj6Bo9rZ2zVnarVS1ITkuk8mfMxsczYtxdVskrPfeW9uiaSO7JRrFfV7BxxO9/4QJkxt9xnKmbM4a1++7MWjuZbADqxWD/r3eNbESEQEWmN2K3UKj8gYjB4HH8g8kgTriPeIX8K/zZ4M5pvoWO7afd56OoyuxRmOzox1BOJf2Oe/qRGDF7yFrG4vITvCyGbLbLL92403CfpWWluAQeJgTUdblwWWm1Nx/ZZX36+2eWqbhzHMYHlV181nlh7Ab/Ehv2z5R3UgV0sgYO6tpHIu3qmEviLSYeeJ4i5cCANc8HxZrgLfLTxtljdQ9rtuKxV5uQL9Y7J3BJba9bmCyaFRT6Aou/XlHl8j9XvgvgtD6IMjg1zh/zOXBJ2B3yVIeKETWhSaee63229ExzUvHGa++k6i+lfkcFaZ3YA1FwPQa2JA08LskCNbu",
+    "iv": "723aEGYqcFIX0qN8",
+    "c": "H3VjZLWOO7LkOe/82LeYnqGD+t5tvqU/emG3SF5xB/bOrn5vrzBZbyQKGnBWwpTDLJT6bnCDa5ab+AFC6IUm5lPKX9g535S/Mr3CxPgt/v1/75vXG27cE6l47w7X3Btt1Gio0Vy9FvsFAHxX9Jv4MoNEueLyysfCu2yYXR/iqgUR5hXuMeXhwPQYtBZtRD9g46Nq4UGAYraKqq+TrgnkAVgjNCfMReN9yiN7eGwD393BRyVJLwujRZudW4hzqSyT8IZu0qgxU09MoA4uK/pNrwpD/crUBC39uY9w6/fWMg=="
+   }
+  },
   {
    "e": {
     "chiffre": 1,
