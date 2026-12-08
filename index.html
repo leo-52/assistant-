@@ -145,6 +145,7 @@ body.ferme main{padding-bottom:calc(env(safe-area-inset-bottom) + 28px)}
 <script>
 "use strict";
 const VERSIONS = [
+  ["1.9", "08/12/2026", ["Les % viennent des résultats réels seulement : le taux réel des prédictions officielles est affiché dans Prédictions et dans Stats.", "Règle v3.10 : on prédit d'abord le résultat de la société, puis le sens du gap.", "Notifications retirées."]],
   ["1.8", "26/11/2026", ["Prédictions : en haut, celles du matin en intraday (argent et l'actif le plus sûr) ; la prédiction de l'argent sur plusieurs jours passe en bas, repliée.", "News : les alertes automatiques envoyées par notification y sont gardées.", "Historique : le compte ne retient que les prédictions validées (officielles) ; les avis restent affichés, en plus pâle, sans compter.", "Stats : prédictions du matin (argent et un indice, en intraday), justes ou fausses, et la réussite par actif.", "Bandeau rouge si les notifications sont coupées sur ce téléphone, ou si Claude n'a pas le bon code."]],
   ["1.7", "25/11/2026", ["Cours en direct toutes les 10 minutes pendant la séance (14h-22h) : indices, argent, or et chaque société à venir.", "Alertes automatiques : grosse variation d'un titre suivi, d'un indice, de l'argent ou de l'or, et cotes Polymarket qui bougent fort."]],
   ["1.6", "25/11/2026", ["Notifications de l'appli elle-même : Menu, Activer les notifications."]],
@@ -446,7 +447,9 @@ function vPred() {
             p.verdict ? h("span", { class: "marque" }, p.verdict) : "", c ? h("span", { class: "pale petit" }, "  maintenant " + nb(c.prix, c.prix >= 1000 ? 0 : 2)) : ""),
           p.raison && [h("dt", null, "Pourquoi"), h("dd", { class: "petit" }, p.raison)]); })));
   }
-  sortie.push(h("h2", null, "Résultats d'entreprises"), h("p", { class: "chapo" }, "Jugées au cours d'ouverture de Wall Street (15h30) contre la clôture de la veille. Touchez une ligne pour le détail."));
+  const sc = S.d.score;
+  sortie.push(h("h2", null, "Résultats d'entreprises"), h("p", { class: "chapo" }, "Jugées au cours d'ouverture de Wall Street (15h30) contre la clôture de la veille. Touchez une ligne pour le détail."),
+    sc && sc.reel && sc.reel.tranchees ? h("p", { class: "petit gris" }, "En réel : " + sc.reel.justes + " justes sur les " + sc.reel.tranchees + " dernières prédictions officielles (" + nb(100 * sc.reel.justes / sc.reel.tranchees, 0) + " %)" + (sc.precedente && sc.precedente.tranchees ? ", dont " + sc.precedente.justes + " sur " + sc.precedente.tranchees + " avec la règle " + sc.precedente.regle : "") + ". Un % plus haut que ce taux n'est pas prouvé.") : "");
   for (const [k, l] of groupes) {
     const [d, s] = k.split("|");
     const off = l.filter(p => p.officielle).sort((a, b) => b.proba - a.proba);
@@ -519,7 +522,8 @@ function vStats() {
   const s = S.d.score, jug = (S.d.predictions || []).filter(p => p.statut !== "attente"), sortie = [];
   if (s) {
     sortie.push(h("h2", null, "Prédictions officielles"),
-      h("p", { class: "chapo" }, "Règle " + s.regle + " depuis le 25/11 (la v3.8 s'est arrêtée à 6 justes sur 9). Verdict après " + s.objectif + " prédictions : gardée si 60 % de justes au moins et gain moyen positif."),
+      h("p", { class: "chapo" }, "Règle " + s.regle + " depuis le 09/12 : on prédit d'abord le résultat de la société (chiffre d'affaires, bénéfice), puis le sens du gap." + (s.precedente && s.precedente.tranchees ? " La " + s.precedente.regle + " s'est arrêtée à " + s.precedente.justes + " justes sur " + s.precedente.tranchees + "." : "") + " Verdict après " + s.objectif + " prédictions : gardée si 60 % de justes au moins et gain moyen positif."),
+      s.reel && s.reel.tranchees ? h("p", { class: "chapo" }, "En réel, les " + s.reel.tranchees + " dernières prédictions officielles : " + s.reel.justes + " justes (" + nb(100 * s.reel.justes / s.reel.tranchees, 0) + " %), avec les anciennes règles. La nouvelle méthode affiche 55 % tant qu'elle n'a pas 20 résultats ; ensuite, sa réussite réelle. Plus aucun chiffre ne vient d'un rejeu fait après coup.") : "",
       h("div", { class: "chiffres" },
         h("div", null, h("b", null, s.justes + "/" + s.tranchees), h("span", null, "justes")),
         h("div", null, h("b", null, s.taux == null ? "—" : nb(s.taux, 0) + " %"), h("span", null, "de réussite")),
@@ -546,7 +550,7 @@ function vStats() {
       h("tbody", null, s.criteres.slice().sort((x, y) => (y.taux || 0) - (x.taux || 0)).map(c => h("tr", null,
         h("td", null, (c.case || "").replace(/^([a-f]), /, (m, l) => l.toUpperCase() + " — ")),
         h("td", { class: "num" }, c.sur), h("td", { class: "num " + ((c.taux || 0) >= 55 ? "h" : "pale") }, c.taux == null ? "—" : nb(c.taux, 0) + " %"))))),
-    h("p", { class: "petit gris" }, "Depuis le 25/11 (règle v3.9), seuls les critères A, C, D et E comptent pour une prédiction officielle ; B et F, pas meilleurs que pile ou face, restent notés."));
+    h("p", { class: "petit gris" }, "Depuis le 09/12 (règle v3.10), ces critères restent notés comme témoins : ils ne déclenchent plus de prédiction. En réel, aucun n'a tenu deux périodes de suite."));
   if (s && s.profils && s.profils.length) sortie.push(h("h2", null, "Probabilité par profil"),
     h("p", { class: "chapo" }, "Une prédiction officielle reçoit la réussite mesurée des cas passés qui lui ressemblent."),
     h("table", { class: "t" }, h("thead", null, h("tr", null, h("th", null, "Profil"), h("th", { class: "num" }, "Cas"), h("th", { class: "num" }, "Proba"))),

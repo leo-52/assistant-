@@ -11,6 +11,7 @@ concurrency:
 jobs:
   cours:
     runs-on: ubuntu-latest
+    continue-on-error: true
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -20,8 +21,7 @@ jobs:
       - run: pip install --quiet cryptography pywebpush
       - name: Cours, Polymarket et alertes
         env:
-          VAPID_PRIVEE: ${{ secrets.VAPID_PRIVEE }}
-          PUSH_ABONNEMENTS: ${{ secrets.PUSH_ABONNEMENTS }}
+          # Notifications coupées le 08/12/2026 à la demande de leo : plus de secrets d'envoi, donc aucun envoi.
           MINUTES: "10"
         run: python outils/cours.py || echo 'relève interrompue'
       - name: Publier

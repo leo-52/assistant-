@@ -26,7 +26,8 @@ PLAT = 0.5          # |gap| < 0,5 % = plat (definition du classeur)
 JOURS_GARDES = 90   # profondeur de l historique des predictions
 POINTS_GARDES = 150
 OBJECTIF = 30       # nombre de predictions tranchees avant le verdict de la regle
-REGLE = "v3.9"
+REGLE = "v3.10"
+REGLE_PRECEDENTE = "v3.9"
 JOURS = ["LUNDI", "MARDI", "MERCREDI", "JEUDI", "VENDREDI", "SAMEDI", "DIMANCHE", "WEEK-END"]
 NOMS = {"matin": "Matin", "ouverture": "Avant l'ouverture", "point": "Verdicts de l'ouverture",
         "cloture": "Soir", "prep": "Prédictions préparées", "scan": "Brief de la semaine"}
@@ -197,12 +198,25 @@ def score(lignes, banc):
         v = verdict(r.get("avis_sens"), nombre(r.get("gap_pct")))
         if v:
             avis[v] += 1
+    def bilan(regle=None, derniers=None):
+        """Justes et tranchees des predictions officielles reelles (toutes regles, ou une seule)."""
+        x = sorted([r for r in lignes if r.get("sens") in ("Haussier", "Baissier")
+                    and r.get("statut") in ("Juste", "Eroné", "Erroné") and (regle is None or r.get("regle") == regle)],
+                   key=lambda r: (r.get("date_print") or "", r.get("ligne") or 0))
+        if derniers:
+            x = x[-derniers:]
+        return sum(r["statut"] == "Juste" for r in x), len(x)
+    pj, pn = bilan(REGLE_PRECEDENTE)
+    rj, rn = bilan(None, 100)
     profils = []
     for p in ((banc or {}).get("correlation") or {}).get("profils") or []:
         profils.append({"profil": p.get("profil"), "justes": p.get("justes"),
                         "tranchees": p.get("tranchees"), "proba": p.get("proba")})
     return {
         "regle": REGLE, "objectif": OBJECTIF,
+        "precedente": {"regle": REGLE_PRECEDENTE, "justes": pj, "tranchees": pn},
+        # Reussite reelle des 100 dernieres officielles ; proba lissee vers 50 % (poids 20), sans aucun rejeu.
+        "reel": {"justes": rj, "tranchees": rn, "proba": round(100.0 * (rj + 10) / (rn + 20)) if rn else None},
         "justes": compte["juste"], "faux": compte["faux"], "plats": compte["plat"],
         "en_attente": compte["attente"], "tranchees": n,
         "taux": round(100 * compte["juste"] / n, 1) if n else None,
