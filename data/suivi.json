@@ -1,3 +1,10 @@
 {
- "tickers": []
+ "tickers": [
+  "ADBE",
+  "AVGO",
+  "MTN",
+  "BIRK",
+  "CIEN",
+  "UEC"
+ ]
 }
