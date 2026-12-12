@@ -511,6 +511,10 @@
   [
    "995af1260216e658",
    "2026-12-12"
+  ],
+  [
+   "11baf4da83f440a5",
+   "2026-12-12"
   ]
  ],
  "poly": {
@@ -518,6 +522,15 @@
   "will-there-be-no-change-in-fed-interest-rates-after-the-december-2026-meeting-20260729232808635": 3
  },
  "journal": [
+  {
+   "e": {
+    "chiffre": 1,
+    "alg": "RSA-OAEP-256+A256GCM",
+    "k": "FYwpUUxvwWP6IoZogPLM3WaUD6pJ4exAs8kSzE1YcaXWJWzyuqoIWqUNRrhmeqKguwrdr1YK27+BSYsmUu7gOnMObsPAZVYq9c7LfP/Nijk+Uhn/sIk9POqNX9fjvsiqX7Mr79R0WWGl7q3PRIQC5MvRt9j3id6S8gKq8EKM9CYD6KHua6J3PSVMQXwJnuqTtpv26CleH6SOPg9DFCjAWabuPvwPt6iVUCV+bWp0kzOAGUOmFJfTxPAXLInkkWszlN0UhZJdijX4L12xdGbobXivIgrtjr0nEu3129XtdTP/WkhebY16dr4l+1gYMIg1XkEcm13g6SWrXyp2kst8FxPvBo+gdnPNEyWw4UcOXPyb+ZnjnRUtBWnpYEJzhgSINIfwPJMmNSWfh80n7CNgERYwrZjHepx9XN+svt5+IgKvh9nxHGwpLsdcsquag5FynBmzC/RAsWjWV475BenBLBqXtDrJHg5VqPh/yV3mwo3x6nd1ddZBorqFh/staxaj",
+    "iv": "DpglwsZXzM+dKm9s",
+    "c": "+5EG2ehK6JkQrdwySdR1HL6m2dL0A3xLgwDkpXNQ36jFDh6fM9PaA1IXb34zrEH7Q52LSsoezTN6z8NHpUbNgdU8QaXnAoAPdGAwTcSiH4daKn0qAGtYqT6kvZevLfYWidXf6cXJr74V7tWB+wl1T0NcvfRiPML9G4qmsRa9CFF+vAVQIPatzZlfzK1jfWtsGpJrcJh4gs/R0qGL++ch2DpTtl3dPQsDQonsVnKdajad+wLUqEM9R5hIGiWU2Uw6xDCe0Yy67C5yOIF3YDc6mvObanBM1FD+8Aftc2Bl+ZnCQ/sR6EpaRHpoPOeJQFQbYUGDzSjeP+uwAtlZRsYrt7aITjv/5vyA0f0j7tGNbif66cptEVO4vMDJn+w9TL33UPnn"
+   }
+  },
   {
    "e": {
     "chiffre": 1,
@@ -1857,15 +1870,6 @@
     "k": "mwcIzzMIGYLLrQvYYFMtu0bQarHlhBGgohKpQnga4E9Dsgi4aKCjkHv6rBB8jcFoJsFITGdbNqak2+xKsVtt4+GE/B983WSi1lKW2HYMZKxoqxB7WQO1aayCjVjpc/laxwy/RFaBXXHq2H6gEhMKBCEbgSxr8DK4GhdT4CsynrJgHy7ryt0fBTNeszCJf8gw7aXaSZgSUEzj4SvljmoL3s5QpU/qrsZzbiuC4bSLtNeUEo8qLpSplJunXkWv0H89eYT7e1/0RdG0NN5jmIQooVRqXvlUWmiyxlZfAQOFCr5s6KW1n0nv7DQdjbCXu6cXXmoi3JJ+o0YtfJRaRY21DqjlDC4y55ofwaiwszIP/y5WeSkzldeiKfiYdjUz9dItHmvY5HIjypEmJ/AbU636z9ORnO95gBcECPUoxZ3YIx5JAzruWXkldHHuMQKZ3m9p/1vV2CL6MJ7UBqGnNuJH9hXK09nLIyQKC71nvjlMkP4w+/ei3J4ujgEdnGChcS1d",
     "iv": "9tTHP3MAHMK3imTs",
     "c": "HO/iNITXBzZ0hh+4gFqANeIw7uiiT26WhTXtAJKNmVnbs8eA2f0i7vhNZxIaEDlhLrDCOQj5jWDFFkkgpCX9HQ/s3ok6rSSt/5AOJMutocB63D9TaMVuX2OT6kAfaGFqeDjuQveOYsiAkpBePZhO7+A7Z6Lp1paHRL0Jlb5ItmBrWbL8hgFiFghBqpBKBJtGKQcT2WpIIRVRB7vRVijzwdhw61jpmYvveDJiuWX67rMq6UAgJZAA+kz+mA=="
-   }
-  },
-  {
-   "e": {
-    "chiffre": 1,
-    "alg": "RSA-OAEP-256+A256GCM",
-    "k": "pxOlQ7UvoGBQf+zXi+t4naIYHbhfcUSb9cb2UOuIC4D3NuzXIUdNn1qWYVaIJ0+KyYTmTUI/I+LmXu9E2CY1OUBecAY9mAGIoiMXeYxFa29NXKlqGzwxviUvOCW33ovAHO7Tm/W+kpmfM5Jwmxn9EPkUEjmdB9a2xCfdOOsyAVt1zV4qyLG1UOMEf8Ci8/zFL2PU1hFwyUDqghmL1AskJ3jt9F6whGYz+DC5G6lt3UjbPzRGRiN9BDaouKE5EaeHaTd+dzHM3zzPeFZb6NyRfubo9rpKRQx+zrwBmacmBpCtBrdTgH2izAI7cy1h8APt7JIxdD1ddPR6vkFaOYsoayVmwk/iyMOaSCmexdTisbOhCPcJTKTpuSiZQuYHRbBfhJ893RXQKUgqCghVKmEZnvgMr1S1nc9/pkmNhz3Y10CbNU50d1XuzNmuXi+y6XNbIZ84vcP/81OTBYIKSd0yfyK4OSlncvC5lQ6/7SdzKes4/V2wDPs/rOXK1Tpafb2h",
-    "iv": "7ESuXdfMREMuuBho",
-    "c": "Eqh30yyU0Kr/isWrmkU/buwIWWtahKPcufYZVpptBQwKKIDVd1dRKCogdUNwKwOP6IBGMKJzyAV56mwNItXqqJYgXnKEQXJu2+4ul7xq9R4RlpnFISWHWEKrrfhvse1LoTmApZphDf355hyneD/wVd+tmjy3RAJ3h/44sqVwO5xS4OL3yXLgfX9QkjeYGEVZBM4znN4kEZByoCKVeM7EHpG374iLJhiJ9byrHb3ba6qfGr2zCdHidtjXqQ=="
    }
   }
  ]
