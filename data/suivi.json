@@ -1,5 +1,11 @@
 {
  "tickers": [
-  "ORCL"
+  "ORCL",
+  "HEI",
+  "NDSN",
+  "WOR",
+  "JBL",
+  "ABM",
+  "TTC"
  ]
 }
